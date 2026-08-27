@@ -1,0 +1,53 @@
+# IDE / Editors
+.idea/
+.vscode/
+*.iml
+
+# Operating System
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Minecraft runtime files
+world/
+worlds/
+server/
+plugins/
+cache/
+
+# Terra runtime / generated data
+terra-cache/
+terra_cache/
+
+# Build / generated output
+build/
+out/
+dist/
+
+# Java
+target/
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration
+local/
+.local/
