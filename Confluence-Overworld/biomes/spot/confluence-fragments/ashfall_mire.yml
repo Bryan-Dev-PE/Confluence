@@ -1,0 +1,48 @@
+# --- Confluence Fragments ---
+# Bioma 100% original de Confluence (no portado de ningún repo). Inspirado
+# conceptualmente en biomas tipo "Muddy Bog" mencionados en reseñas de otros
+# plugins de generación (TerraformGenerator, SpigotMC) — reimplementado desde
+# cero con el sistema propio de esta pack, reutilizando la ecuación de
+# terreno EQ_SWAMP y features nativas de TerraOverworldConfig.
+# Un pantano ceniciento y sin vida, como si una capa fina de ceniza volcánica
+# cayera constantemente sobre un humedal ya moribundo.
+
+id: ASHFALL_MIRE
+type: BIOME
+vanilla: minecraft:swamp
+extends: [ EQ_SWAMP, CARVING_OCEAN, BASE ]
+
+color: 0x7a7264
+
+colors:
+  sky: 0x9a958c
+  fog: 0xb8b2a6
+  grass: 0x8a8570
+  foliage: 0x716c58
+  water: 0x5c5a4d
+  water-fog: 0x2b2a24
+
+particles:
+  particle: minecraft:ash
+  probability: 0.002
+
+palette:
+  - MUD: $meta.yml:top-y
+  - << meta.yml:palette-bottom
+
+slant:
+  - threshold: 0.4
+    palette:
+      - MUD: $meta.yml:top-y
+      - << meta.yml:palette-underwater
+      - << meta.yml:palette-bottom
+
+slant-depth: 1
+
+features:
+  flora:
+    - DEAD_BUSHES
+    - LILY_PADS
+  trees:
+    - DEAD_SWAMP_TREES
+    - SPARSE_FALLEN_SWAMP_TREES

@@ -1,0 +1,27 @@
+# --- Confluence: Chime Spires ---
+# Bioma nuevo, 100% original de Confluence (no portado). Reutiliza la
+# ecuación de terreno EQ_SPIRES, ya nativa de Tartarus (usada por
+# LIFELESS_SPIRES), pero con una identidad visual distinta: agujas pálidas y
+# huecas que "resuenan" con el viento del Nether, cubiertas de columnas de
+# amatista y puntas de glowstone en vez del tono carmesí/cristalino de
+# CRYSTALLINE_VELDTS.
+
+id: CHIME_SPIRES
+type: BIOME
+extends: [ BASE, EQ_SPIRES ]
+
+vanilla: minecraft:basalt_deltas
+color: $biomes/colors.yml:LIFELESS_SPIRES
+
+palette:
+  - << options.yml:palette-top
+  - LIFELESS_GROUND: $options.yml:nether-top-y
+  - << options.yml:palette-bottom
+
+features:
+  landforms:
+    - AMETHYST_COLUMN
+    - GLOWSTONE_SPIKE
+    - LAVA_COLUMN
+  flora:
+    - FLOATING_CRYSTALS

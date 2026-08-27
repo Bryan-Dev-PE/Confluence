@@ -1,0 +1,32 @@
+# --- Confluence: Frozen Aether ---
+# Quinta variante de Aether Pocket, inspirada en el "invierno eterno" de
+# Hydraxia (JaddotWuzHere): https://github.com/JaddotWuzHere/Hydraxia
+# Reutiliza por completo assets nativos de ReimagEND (palettes/aether/snow.yml,
+# features/aether/*) que ya existían en la pack para su bioma legado de nieve,
+# así que no requiere ningún archivo portado nuevo.
+
+id: FROZEN_AETHER
+type: BIOME
+extends:
+  - BASE_AETHER
+  - MOB_AETHER
+  - EQ_AETHER_DEFAULT
+color: $biomes/colors.yml:AETHER_WISPY_ISLES
+vanilla: minecraft:the_end
+
+colors:
+  grass: 0xdCE9F2
+  foliage: 0xAFD8E8
+  fog: 0xe8f4f8
+  sky: 0xcfe9f5
+
+palette:
+  - SNOW: $meta.yml:top-y
+
+features:
+  slabs:
+    - SNOW_LAYERS
+  trees:
+    - SPRUCE_BUSHES
+  flora:
+    - MIXED_FLOWER_COVER

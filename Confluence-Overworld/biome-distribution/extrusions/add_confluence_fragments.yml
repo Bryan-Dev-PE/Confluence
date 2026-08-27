@@ -1,0 +1,49 @@
+# --- Confluence Fragments ---
+# La firma creativa del Overworld de Confluence: fragmentos raros de otros
+# paquetes comunitarios de Terra, dispersos como anomalías dimensionales por
+# el mundo, sin importar el clima local (son grietas de otra realidad, no
+# biomas "normales" atados a temperatura/humedad).
+#
+# - GLOOMY_GORGE      <- Origen (Rearth)
+# - SNOWY_SPIRES       <- Origen (Rearth)
+# - FROSTBOUND_ENCLAVE <- Hydraxia (JaddotWuzHere)
+# - ADRIFT_ISLES       <- Aeropelago (Astrashh), flota en el cielo (y 175-300),
+#                         así que no compite por espacio de superficie con los otros tres.
+#
+# Ver también: add_confluence_deep_caves.yml (el mismo espíritu, pero bajo tierra).
+
+extrusions:
+  # Los tres fragmentos de superficie compiten entre sí por espacio de superficie.
+  - type: REPLACE
+    from: ALL
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      salt: 159357
+      frequency: 1 / 900 / ${customization.yml:confluence-fragment-scale} / ${customization.yml:global-scale}
+    to:
+      - SELF: 380
+      - GLOOMY_GORGE: 1
+      - SNOWY_SPIRES: 1
+      - FROSTBOUND_ENCLAVE: 1
+      - ASHFALL_MIRE: 1
+      - SUNKEN_TERRACES: 1
+    range:
+      min: $meta.yml:ocean-level
+      max: 200
+
+  # Adrift Isles ocupa una franja de cielo alto, así que no reemplaza superficie:
+  # solo "rellena" ese cielo, normalmente vacío, con islas raras.
+  - type: REPLACE
+    from: ALL
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      salt: 753159
+      frequency: 1 / 500 / ${customization.yml:confluence-adrift-scale} / ${customization.yml:global-scale}
+    to:
+      - SELF: 30
+      - ADRIFT_ISLES: 1
+    range:
+      min: 175
+      max: 300

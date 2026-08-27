@@ -1,0 +1,31 @@
+# --- Confluence: Prismatic Shoals ---
+# Bioma nuevo, 100% original de Confluence (no portado). Bajíos cristalinos
+# planos, salpicados de piscinas reflejantes y espigas de amatista — reutiliza
+# la técnica de columnas de agua de ROSETTE_POOLS (nativa de ReimagEND) con
+# una paleta y tono propios, distintos del rosa de ROSETTE_POOLS.
+
+id: PRISMATIC_SHOALS
+type: BIOME
+extends: [ BASE_END, EQ_DEFAULT ]
+vanilla: minecraft:end_highlands
+color: $biomes/colors.yml:AMETHYST_END
+
+tags:
+  - ADD_VOID_BIOMES
+
+colors:
+  grass: 0x7fd8d3
+  foliage: 0x7fd8d3
+  water: 0x9be8ff
+  water-fog: 0x9be8ff
+
+palette:
+  - AMETHYST_END: $meta.yml:top-y
+
+features:
+  flora:
+    - END_GRASS
+  landforms:
+    - AMETHYST_SPIKE_CLUSTERS
+  postprocessors:
+    - WATER_COLUMNS

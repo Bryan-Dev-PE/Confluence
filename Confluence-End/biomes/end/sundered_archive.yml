@@ -1,0 +1,40 @@
+# --- Confluence: Sundered Archive ---
+# Bioma nuevo, 100% original de Confluence (no portado). Ruinas de una
+# biblioteca/archivo olvidado: losas de piedra final ennegrecida en pie como
+# estanterías o tablillas, entre linternas de patas largas que deambulan
+# lentas. Reutiliza EQ_NARROW (ya nativo de ReimagEND, usado por
+# STYGIAN_BARRENS) para dar ese perfil de losas verticales estrechas.
+
+id: SUNDERED_ARCHIVE
+type: BIOME
+extends: [ BASE_END, EQ_NARROW ]
+vanilla: minecraft:end_barrens
+color: $biomes/colors.yml:STYGIAN_BARRENS
+
+tags:
+  - ADD_VOID_BIOMES
+
+colors:
+  grass: 0x5a5468
+  foliage: 0x5a5468
+
+palette:
+  - BLOCK:minecraft:end_stone: $meta.yml:top-y
+
+slant:
+  - threshold: 1
+    palette:
+      - BLACK_POWDER_END: $meta.yml:top-y
+  - threshold: 0.5
+    palette:
+      - BLOCK:minecraft:end_stone: $meta.yml:top-y
+
+features:
+  postprocessors:
+    - STYGIAN_CROSS_STRANDS
+  flora:
+    - END_GRASS
+  trees:
+    - LEGGED_LANTERNS
+  landforms:
+    - AMETHYST_SPIKE_CLUSTERS

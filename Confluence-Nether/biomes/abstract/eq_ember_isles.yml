@@ -1,0 +1,53 @@
+# --- Confluence: Ember Isles ---
+# Mismo linaje matemático que Adrift Isles del Confluence Overworld (originado en
+# Aeropelago, de Astrashh: https://github.com/Astrashh/Aeropelago), reescalado
+# aquí para flotar en el cielo alto del Nether (y 130-220) en vez del Overworld.
+# Es el segundo eslabón del motivo recurrente de "islas flotantes" que atraviesa
+# las tres dimensiones de Confluence (Overworld -> Nether -> End).
+
+id: EQ_EMBER_ISLES
+type: BIOME
+abstract: true
+
+terrain:
+  sampler:
+    type: EXPRESSION
+    expression: |
+      -1+threshold+
+      lerp(y, max, 0, max-taper,
+        max(
+          lerp(y, min-undercarriageTranslate, 0, min-undercarriageTranslate+taper,
+            simplex3(x, y*flatness, z)
+          ),
+          lerp(y, min, 0, min+taper,
+            simplex3(x, (y-undercarriageTranslate)*flatness, z) * undercarriageMask(x, y/2, z) * 1.3
+          )
+        )
+      )
+    variables:
+      threshold: 0.42
+      max: 220
+      min: 130
+      taper: 35
+      flatness: 2.2
+      undercarriageTranslate: -16
+    samplers:
+      simplex3:
+        dimensions: 3
+        type: PROBABILITY
+        sampler:
+          type: FBM
+          octaves: 5
+          sampler:
+            type: OPEN_SIMPLEX_2
+            frequency: 0.0022
+      undercarriageMask:
+        dimensions: 3
+        type: PROBABILITY
+        sampler:
+          type: RIDGED
+          octaves: 3
+          gain: 1
+          sampler:
+            type: OPEN_SIMPLEX_2
+            frequency: 0.0055

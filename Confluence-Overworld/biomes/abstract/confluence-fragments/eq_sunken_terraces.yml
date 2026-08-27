@@ -1,0 +1,36 @@
+# --- Confluence Fragments ---
+# Bioma 100% original de Confluence. Inspirado conceptualmente en biomas de
+# "sinkholes" mencionados en reseñas de otros plugins de generación de mundo
+# (no portado — matemática de terreno propia). Usa el mismo truco de ruido
+# CELLULAR para "distancia al centro más cercano" que ya se usa en
+# eq_snowy_spires.yml (originalmente de Origen), pero como una depresión
+# suave en vez de un pilar, para formar dolinas circulares aisladas.
+# El aspecto "escalonado" se logra apilando materiales por altura en la
+# paleta (ver ashfall_mire.yml / sunken_terraces.yml), no en la ecuación.
+
+id: EQ_SUNKEN_TERRACES
+type: BIOME
+abstract: true
+
+terrain:
+  sampler:
+    dimensions: 3
+    type: EXPRESSION
+    variables:
+      base: 92
+      depth: 46
+    expression: -y + base - sinkholeDepth(x, z)
+    samplers:
+      sinkholeDepth:
+        dimensions: 2
+        type: EXPRESSION
+        variables:
+          depth: 46
+        expression: max(0, (1 - cellDist(x,z) * 5) * depth)
+        samplers:
+          cellDist:
+            dimensions: 2
+            type: CELLULAR
+            frequency: 0.0045
+            jitter: 1
+            distance: Euclidean

@@ -1,0 +1,39 @@
+# --- Confluence Fragments ---
+# Fragmento adaptado de Aeropelago (Astrashh): https://github.com/Astrashh/Aeropelago
+# Islas rocosas cubiertas de musgo, flotando muy por encima de CUALQUIER bioma
+# de superficie, con enredaderas colgando de su panza rocosa hacia el vacío.
+# A diferencia de Gloomy Gorge/Snowy Spires/Frostbound Enclave (que reemplazan
+# una región de superficie), esta ocupa una franja de altura (y 175-300) que
+# normalmente sería solo cielo vacío, así que no compite por espacio de mundo:
+# puede aparecer sobre casi cualquier otro bioma.
+# Presagia el bioma "Aether" del End de Confluence: el mismo linaje Aeropelago
+# reaparece allí, más desarrollado.
+
+id: ADRIFT_ISLES
+type: BIOME
+vanilla: minecraft:windswept_hills
+extends: [ EQ_ADRIFT_ISLES, BASE ]
+
+color: 0x9fd6a3
+
+colors:
+  sky: 0xa6d8ff
+  fog: 0xc9e8ff
+
+palette:
+  - GRASS: 319
+  - BLOCK:minecraft:dirt: 296
+  - BLOCK:minecraft:mossy_cobblestone: 200
+
+slant:
+  - threshold: 0.7
+    palette:
+      - ROCKY_SLANT_DARK: 319
+
+features:
+  flora:
+    - GRASS
+    - POPPY_PATCH
+    - LARGE_CEILING_VINES
+  landforms:
+    - SMALL_GRANITE_BOULDER_PATCHES

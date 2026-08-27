@@ -1,0 +1,24 @@
+# --- Confluence: Deep Caves ---
+# Adaptado de Substratum (DeathShadez, RogueShade): https://github.com/DeathShadez/Substratum
+# Terreno/carving usa los abstractos CAVE + BASE nativos de esta pack (linaje TerraOverworldConfig)
+
+id: MOLTEN_PASSAGES
+type: BIOME
+extends: [ BASE, CAVE ]
+vanilla: minecraft:dripstone_caves
+color: $biomes/colors_confluence_deep.yml:MOLTEN_PASSAGES
+
+palette:
+  - MOLTEN_PASSAGES: 319
+  - MOLTEN_PASSAGES_DEEPSLATE: $meta.yml:deepslate-top
+  - << meta.yml:palette-bedrock
+
+features:
+  preprocessors:
+    - MAGMA_STREAMS
+    - LAVA_POOLS
+  landforms:
+    - CHARRED_SPIKES
+  postprocessors:
+    - CAVE_LAVA_COLUMNS
+  

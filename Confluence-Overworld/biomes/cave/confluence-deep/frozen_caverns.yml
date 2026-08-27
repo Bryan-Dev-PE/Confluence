@@ -1,0 +1,23 @@
+# --- Confluence: Deep Caves ---
+# Adaptado de Substratum (DeathShadez, RogueShade): https://github.com/DeathShadez/Substratum
+# Terreno/carving usa los abstractos CAVE + BASE nativos de esta pack (linaje TerraOverworldConfig)
+
+id: FROZEN_CAVERNS
+type: BIOME
+extends: [ CAVE, BASE ]
+vanilla: minecraft:dripstone_caves
+color: $biomes/colors_confluence_deep.yml:FROZEN_CAVERNS
+
+palette:
+  - FROZEN_CAVERNS: 319
+  - FROZEN_CAVERNS_DEEPSLATE: $meta.yml:deepslate-top
+  - << meta.yml:palette-bedrock
+
+features:
+  preprocessors:
+    - SUBSTRATUM_CEILING_ICICLES
+    - SUBSTRATUM_GROUND_ICICLES
+  slabs:
+    - SNOW
+  landforms:
+    - SUBSTRATUM_GIANT_CEILING_ICICLES

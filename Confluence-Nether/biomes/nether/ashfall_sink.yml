@@ -1,0 +1,24 @@
+# --- Confluence: Ashfall Sink ---
+# Bioma nuevo, 100% original de Confluence. Cráteres circulares de ceniza y
+# roca fundida, con dunas de hollín negro alrededor del borde y un núcleo de
+# ascuas al fondo. Contraparte en el Nether de Ashfall Mire (Overworld) y
+# Sunken Terraces (Overworld) — el motivo de la dolina reaparece con
+# materiales de cada dimensión.
+
+id: ASHFALL_SINK
+type: BIOME
+extends: [ BASE, EQ_ASHFALL_SINK ]
+
+vanilla: minecraft:soul_sand_valley
+color: $biomes/colors.yml:SOUL_VALLEY
+
+palette:
+  - << options.yml:palette-top
+  - WASTING_GROUND: $options.yml:nether-top-y
+  - << options.yml:palette-bottom
+
+features:
+  landforms:
+    - LAVA_COLUMN
+  flora:
+    - CRYSTALLINE_FIRE

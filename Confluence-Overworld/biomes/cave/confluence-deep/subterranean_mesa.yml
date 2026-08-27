@@ -1,0 +1,14 @@
+# --- Confluence: Deep Caves ---
+# Adaptado de Substratum (DeathShadez, RogueShade): https://github.com/DeathShadez/Substratum
+# Terreno/carving usa los abstractos CAVE + BASE nativos de esta pack (linaje TerraOverworldConfig)
+
+id: SUBTERRANEAN_MESA
+type: BIOME
+extends: [ CAVE, BASE ]
+vanilla: minecraft:dripstone_caves
+color: $biomes/colors_confluence_deep.yml:SUBTERRANEAN_MESA
+
+palette:
+  - SUBTERRANEAN_MESA: 319
+  - SUBTERRANEAN_MESA_DEEPSLATE: $meta.yml:deepslate-top
+  - << meta.yml:palette-bedrock

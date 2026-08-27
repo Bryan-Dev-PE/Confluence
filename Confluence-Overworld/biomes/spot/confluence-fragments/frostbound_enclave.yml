@@ -1,0 +1,43 @@
+# --- Confluence Fragments ---
+# Fragmento raro adaptado de Hydraxia (JaddotWuzHere): https://github.com/JaddotWuzHere/Hydraxia
+# Un trozo del "invierno eterno" de Hydraxia atrapado dentro de este mundo:
+# picos nevados con espigas y pilares de hielo. Aparece como anomalía rara en
+# biomas fríos/montañosos.
+# Simplificado respecto al original: usa el sistema de carving y la lista de
+# minerales nativos de esta pack (CARVING_LAND, minerales explícitos) en vez
+# de los abstractos de minerales/carving propios de Hydraxia, para mantenerlo
+# autocontenido dentro de Confluence.
+
+id: FROSTBOUND_ENCLAVE
+type: BIOME
+extends: [ BASE, EQ_SMALL_MOUNTAINS, CARVING_LAND ]
+
+vanilla: minecraft:ice_spikes
+color: 0xcaffe1
+
+palette:
+  - SNOWY_ICE: 319
+  - << meta.yml:palette-bottom
+
+slant:
+  - threshold: 2.7
+    palette:
+      - BLOCK:minecraft:ice: 319
+      - << meta.yml:palette-bottom
+
+features:
+  preprocessors:
+    - POWDER_SNOW_DEPOSITS
+    - ICE_COASTLINE
+  slabs:
+    - STONE_SLABS
+  landforms:
+    - ICE_SPIKES_MODERATE
+    - ICE_PILLARS
+  snow:
+    - SNOW_LAYERS
+  ores:
+    - IRON_ORE
+    - COAL_ORE
+    - DIAMOND_ORE
+    - GOLD_ORE

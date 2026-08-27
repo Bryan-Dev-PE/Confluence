@@ -1,0 +1,19 @@
+# --- Confluence: Ember Isles ---
+# Reclama la franja y 130-220 (normalmente aire vacío en el Nether vainilla)
+# para islas de basalto/magma flotantes, sin competir por el terreno de los
+# 13 biomas originales de Tartarus (que viven principalmente por debajo).
+
+extrusions:
+  - type: REPLACE
+    from: ALL
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      salt: 314159
+      frequency: 1 / 450
+    to:
+      - SELF: 30
+      - EMBER_ISLES: 1
+    range:
+      min: 130
+      max: 220

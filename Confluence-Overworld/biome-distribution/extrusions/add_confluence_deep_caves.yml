@@ -1,0 +1,41 @@
+# --- Confluence: Deep Caves ---
+# Rasgo distintivo del Overworld de Confluence: por debajo de la franja de cuevas
+# "clásicas" de TerraOverworldConfig (que terminan en meta.yml:deepslate-bottom),
+# el mundo se vuelve más extraño. Esta extrusión reclama la franja no usada entre
+# deepslate-bottom y el fondo del mundo (bottom-y) e inyecta 13 biomas de cueva
+# adaptados de Substratum (DeathShadez, RogueShade — https://github.com/DeathShadez/Substratum),
+# con permiso implícito de reutilización vía la licencia MIT de los core addons de Terra
+# y la práctica estándar de la comunidad Terra de "drop-in" entre packs (documentada por
+# el propio Substratum en su README).
+#
+# El resultado: cavar lo suficientemente profundo en CUALQUIER bioma del Confluence
+# Overworld puede llevarte a una gruta de miel, un arrecife de coral subterráneo,
+# una mina de mármol o un pasaje de lava fundida — sin importar el clima de superficie.
+
+extrusions:
+  - type: REPLACE
+    from: LAND_CAVES
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      salt: 741852
+      frequency: 1 / 180 / ${customization.yml:confluence-deep-cave-scale} / ${customization.yml:global-scale}
+    to:
+      - SELF: 4
+      - AMETHYST_HOLLOW: 2
+      - ANDESITE_MINES: 3
+      - CORAL_COVES: 1
+      - DIORITE_MINES: 3
+      - FROZEN_CAVERNS: 2
+      - FUNGAL_UNDERGROWTH: 2
+      - GRANITE_MINES: 3
+      - HONEY_GROTTO: 2
+      - MARBLE_MINES: 2
+      - MOLTEN_PASSAGES: 2
+      - OVERGROWN_DUGOUT: 2
+      - SANDY_CHAMBERS: 2
+      - SUBTERRANEAN_MESA: 1
+      - TERRACOTTA_CAVES: 2
+    range:
+      min: $meta.yml:bottom-y
+      max: $meta.yml:deepslate-bottom

@@ -1,0 +1,53 @@
+# --- Confluence Fragments ---
+# Adaptado de Aeropelago (Astrashh): https://github.com/Astrashh/Aeropelago
+# Matemática de "isla flotante con panza rocosa" (undercarriage), original de
+# Aeropelago y reutilizada también por ReimagEND para sus Aether Pockets.
+# Aquí se reescala para flotar en lo alto del cielo del Overworld (y 175-300)
+# en vez de ocupar toda la altura del mundo como en Aeropelago original.
+
+id: EQ_ADRIFT_ISLES
+type: BIOME
+abstract: true
+
+terrain:
+  sampler:
+    type: EXPRESSION
+    expression: |
+      -1+threshold+
+      lerp(y, max, 0, max-taper,
+        max(
+          lerp(y, min-undercarriageTranslate, 0, min-undercarriageTranslate+taper,
+            simplex3(x, y*flatness, z)
+          ),
+          lerp(y, min, 0, min+taper,
+            simplex3(x, (y-undercarriageTranslate)*flatness, z) * undercarriageMask(x, y/2, z) * 1.3
+          )
+        )
+      )
+    variables:
+      threshold: 0.45
+      max: 300
+      min: 175
+      taper: 40
+      flatness: 2
+      undercarriageTranslate: -18
+    samplers:
+      simplex3:
+        dimensions: 3
+        type: PROBABILITY
+        sampler:
+          type: FBM
+          octaves: 5
+          sampler:
+            type: OPEN_SIMPLEX_2
+            frequency: 0.002 / ${customization.yml:confluence-adrift-scale}
+      undercarriageMask:
+        dimensions: 3
+        type: PROBABILITY
+        sampler:
+          type: RIDGED
+          octaves: 3
+          gain: 1
+          sampler:
+            type: OPEN_SIMPLEX_2
+            frequency: 0.005 / ${customization.yml:confluence-adrift-scale}

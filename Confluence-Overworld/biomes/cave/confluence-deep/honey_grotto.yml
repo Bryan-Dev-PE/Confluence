@@ -1,0 +1,33 @@
+# --- Confluence: Deep Caves ---
+# Adaptado de Substratum (DeathShadez, RogueShade): https://github.com/DeathShadez/Substratum
+# Terreno/carving usa los abstractos CAVE + BASE nativos de esta pack (linaje TerraOverworldConfig)
+
+id: HONEY_GROTTO
+type: BIOME
+extends: [ CAVE, BASE ]
+vanilla: minecraft:dripstone_caves
+color: $biomes/colors_confluence_deep.yml:HONEY_CAVES
+
+palette:
+  - HONEY_GROTTO: 319
+  - HONEY_GROTTO_DEEPSLATE: $meta.yml:deepslate-top
+  - << meta.yml:palette-bedrock
+
+features:
+  landforms:
+    - GIANT_BEE_NESTS
+  postprocessors:
+    - CONFLUENCE_DEEP_HONEY_DRIPS
+  preprocessors:
+    - LUSH_CAVE_WATER_POOLS
+  flora:
+    - SUBSTRATUM_MIXED_FLOWER_COVER
+#    - LARGE_LEAF_VINES_UNDERGROUND
+    - MOSS_CARPET
+    - CAVE_GLOW_BERRIES
+    - CAVE_SPORE_BLOSSOMS
+    - SMALL_DRIPLEAF_CAVES
+    - BIG_DRIPLEAF_CAVES
+    - CAVE_GRASS
+    - AZALEA_BLOCK
+    - FLOWERING_AZALEA_BLOCK

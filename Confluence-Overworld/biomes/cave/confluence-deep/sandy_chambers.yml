@@ -1,0 +1,19 @@
+# --- Confluence: Deep Caves ---
+# Adaptado de Substratum (DeathShadez, RogueShade): https://github.com/DeathShadez/Substratum
+# Terreno/carving usa los abstractos CAVE + BASE nativos de esta pack (linaje TerraOverworldConfig)
+
+id: SANDY_CHAMBERS
+type: BIOME
+extends: [ CAVE, BASE ]
+vanilla: minecraft:dripstone_caves
+color: $biomes/colors_confluence_deep.yml:SANDY_CHAMBERS
+
+palette:
+  - SANDY_CHAMBERS: 319
+  - SANDY_CHAMBERS_DEEPSLATE: $meta.yml:deepslate-top
+  - << meta.yml:palette-bedrock
+
+features:
+  landforms:
+    - GIANT_SAND_STALACMITES
+    - GIANT_SAND_STALACTITES

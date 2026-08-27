@@ -1,0 +1,14 @@
+# --- Confluence: Deep Caves ---
+# Adaptado de Substratum (DeathShadez, RogueShade): https://github.com/DeathShadez/Substratum
+# Terreno/carving usa los abstractos CAVE + BASE nativos de esta pack (linaje TerraOverworldConfig)
+
+id: ANDESITE_MINES
+type: BIOME
+extends: [ CAVE, BASE ]
+vanilla: minecraft:dripstone_caves
+color: $biomes/colors_confluence_deep.yml:ANDESITE_MINES
+
+palette:
+  - ANDESITE_MINES: 319
+  - ANDESITE_MINES_DEEPSLATE: $meta.yml:deepslate-top
+  - << meta.yml:palette-bedrock

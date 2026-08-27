@@ -1,0 +1,26 @@
+# --- Confluence: Ember Isles ---
+# Bioma nuevo, propio de Confluence (no existe en Tartarus original). Islas de
+# basalto y magma flotando en el cielo alto del Nether, con cristales y lava
+# goteando de su panza rocosa. Reutiliza paletas/features nativas de Tartarus
+# (BASALTIC_GROUND, FLOATING_CRYSTALS, LAVA_SKEWERS, FIRE) para mantener
+# coherencia visual con el resto del bioma.
+
+id: EMBER_ISLES
+type: BIOME
+extends: [ EQ_EMBER_ISLES, BASE ]
+
+vanilla: minecraft:basalt_deltas
+color: $biomes/colors.yml:CRYSTALLINE_VELDTS
+
+palette:
+  - BASALTIC_GROUND: 319
+  - LIFELESS_GROUND: 195
+  - << options.yml:palette-bottom
+
+features:
+  landforms:
+    - FLOATING_CRYSTALS
+    - LAVA_SKEWERS_CEILING
+    - MAGMA_CLUSTER_CEILING
+  flora:
+    - FIRE

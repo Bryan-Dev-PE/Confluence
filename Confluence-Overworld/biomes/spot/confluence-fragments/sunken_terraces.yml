@@ -1,0 +1,37 @@
+# --- Confluence Fragments ---
+# Bioma 100% original de Confluence. Dolinas circulares con anillos de roca
+# escalonados descendiendo hacia una poza oscura en el fondo — el efecto de
+# "terraza" se logra con bandas de material por altura, no con geometría de
+# escalones real. Musgo y enredaderas colgantes sugieren que lleva siglos
+# abandonada.
+
+id: SUNKEN_TERRACES
+type: BIOME
+vanilla: minecraft:stony_peaks
+extends: [ EQ_SUNKEN_TERRACES, CARVING_LAND, BASE ]
+
+color: 0x8a8f7a
+
+colors:
+  sky: 0xb9c2ad
+  fog: 0xcdd4c4
+  grass: 0x7f8f6a
+  foliage: 0x6a7a58
+  water: 0x3a4a3f
+  water-fog: 0x1c241f
+
+palette:
+  - GRASS_PODZOL_MUDDY: $meta.yml:top-y
+  - BLOCK:minecraft:mossy_stone_bricks: 84
+  - BLOCK:minecraft:stone_bricks: 76
+  - BLOCK:minecraft:mossy_cobblestone: 68
+  - BLOCK:minecraft:cobblestone: 60
+  - BLOCK:minecraft:andesite: 52
+  - << meta.yml:palette-bottom
+
+features:
+  flora:
+    - LARGE_CEILING_VINES
+    - MIXED_FLOWER_COVER
+  landforms:
+    - SMALL_GRANITE_BOULDER_PATCHES

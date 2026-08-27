@@ -1,0 +1,27 @@
+# --- Confluence: Deep Caves ---
+# Adaptado de Substratum (DeathShadez, RogueShade): https://github.com/DeathShadez/Substratum
+# Terreno/carving usa los abstractos CAVE + BASE nativos de esta pack (linaje TerraOverworldConfig)
+
+id: FUNGAL_UNDERGROWTH
+type: BIOME
+extends: [ CAVE, BASE ]
+vanilla: minecraft:dripstone_caves
+color: $biomes/colors_confluence_deep.yml:FUNGAL_UNDERGROWTH
+
+colors:
+  grass: 0x9c734d
+  foliage: 0x9c734d
+
+palette:
+  - FUNGAL_UNDERGROWTH: 319
+  - FUNGAL_UNDERGROWTH_DEEPSLATE: $meta.yml:deepslate-top
+  - << meta.yml:palette-bedrock
+
+features:
+  trees:
+    - GIANT_RED_MUSHROOMS
+    - GIANT_BROWN_MUSHROOMS
+  flora:
+    - SMALL_CAVE_MUSHROOMS
+    - CAVE_GRASS
+    - CONFLUENCE_DEEP_HANGING_ROOTS

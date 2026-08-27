@@ -1,0 +1,29 @@
+# --- Confluence: Deep Caves ---
+# Adaptado de Substratum (DeathShadez, RogueShade): https://github.com/DeathShadez/Substratum
+# Terreno/carving usa los abstractos CAVE + BASE nativos de esta pack (linaje TerraOverworldConfig)
+
+id: CORAL_COVES
+type: BIOME
+extends: [ CAVE, BASE ]
+vanilla: minecraft:dripstone_caves
+color: $biomes/colors_confluence_deep.yml:CORAL_COVES
+
+palette:
+  - CORAL_COVES: 319
+  - CORAL_COVES_DEEPSLATE: $meta.yml:deepslate-top
+  - << meta.yml:palette-bedrock
+
+features:
+  preprocessors:
+    - PLACE_WATER
+  landforms:
+    - PLACE_VALID_AIR
+  flora:
+    - CAVE_CORAL_FANS
+    - CAVE_CORAL_WALL_FANS
+    - CAVE_SEA_PICKLES
+    - CAVE_CORAL_PLANTS
+    - CAVE_DENDRIFORM_REEF
+    - CAVE_BALL_REEF
+    - CAVE_SEAGRASS
+    - CAVE_KELP

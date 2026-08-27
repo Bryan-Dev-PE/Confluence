@@ -1,0 +1,28 @@
+# --- Confluence: Donut Aether ---
+# Sexta variante de Aether Pocket: la isla flotante tiene un agujero real en
+# el centro (ver biomes/abstract/eq_aether_donut.yml), inspirada en los
+# biomas "donut_*" de SkyLands (Gray-Falcon):
+# https://github.com/Gray-Falcon/SkyLands
+# Vestida con la paleta cristalina AMETHYST_END, nativa de ReimagEND, para que
+# el anillo se sienta como una joya tallada más que como un prado flotante.
+
+id: DONUT_AETHER
+type: BIOME
+extends:
+  - BASE_AETHER
+  - MOB_AETHER
+  - EQ_AETHER_DONUT
+color: $biomes/colors.yml:AETHER_CLARET_GROVE
+vanilla: minecraft:the_end
+
+colors:
+  grass: 0xbf85d6
+  foliage: 0x9b59b6
+  fog: 0xe8d9f5
+
+palette:
+  - AMETHYST_END: $meta.yml:top-y
+
+features:
+  landforms:
+    - AMETHYST_SPIKE_CLUSTERS

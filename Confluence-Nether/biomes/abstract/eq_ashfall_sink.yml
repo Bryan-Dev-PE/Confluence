@@ -1,0 +1,32 @@
+# --- Confluence: Ashfall Sink ---
+# Bioma nuevo, 100% original de Confluence. Mismo truco de distancia CELLULAR
+# que Sunken Terraces del Overworld (ver eq_sunken_terraces.yml) — el mismo
+# motivo de "dolina" reaparece en el Nether con otra escala y materiales,
+# como un eco entre dimensiones dentro de Confluence.
+
+id: EQ_ASHFALL_SINK
+type: BIOME
+abstract: true
+
+terrain:
+  sampler:
+    dimensions: 3
+    type: EXPRESSION
+    variables:
+      base: 95
+      depth: 55
+    expression: -y + base - sinkholeDepth(x, z)
+    samplers:
+      sinkholeDepth:
+        dimensions: 2
+        type: EXPRESSION
+        variables:
+          depth: 55
+        expression: max(0, (1 - cellDist(x,z) * 4.5) * depth)
+        samplers:
+          cellDist:
+            dimensions: 2
+            type: CELLULAR
+            frequency: 0.004
+            jitter: 1
+            distance: Euclidean
